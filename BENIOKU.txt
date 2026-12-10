@@ -1,0 +1,141 @@
+DİJİTAL ARŞİV KAYIT VE KLASÖR BULMA SİSTEMİ
+============================================
+
+ÇALIŞTIRMA
+----------
+1. "arsiv-uygulamasi" klasörünü bilgisayara veya USB belleğe kopyalayın.
+2. index.html dosyasına çift tıklayın (Microsoft Edge veya Google Chrome önerilir).
+3. Kurulum veya internet gerekmez.
+
+İlk kullanım: Daire Başkanlıkları > ekle, ardından Şube ve Kategori ekleyin
+(veya Yeni Klasör Kaydı formundaki "+ Yeni" düğmelerini kullanın).
+
+
+VERİLER NEREDE SAKLANIR? (ÖNEMLİ)
+--------------------------------
+Veriler, uygulamayı açtığınız bilgisayardaki TARAYICININ içinde (LocalStorage) saklanır;
+USB bellekteki dosyaların içine yazılmaz. Bu nedenle:
+
+- Uygulamayı her zaman aynı bilgisayarda aynı tarayıcıyla açın.
+- Tarayıcı geçmişi / "site verileri" temizlenirse kayıtlar silinebilir.
+- Başka bilgisayara geçerken: eski bilgisayarda JSON yedeği alın,
+  yeni bilgisayarda uygulamayı açıp "Yedekleme ve Aktarım > JSON yedeğinden geri yükle"
+  ile bu dosyayı yükleyin.
+- Edge ve Chrome verileri birbirinden ayrıdır.
+
+
+YEDEKLEME
+---------
+- Yedekleme ve Aktarım > "JSON yedeğini indir": Bütün veriler (daire, şube, kategori,
+  klasör, silinen numaralar, ayarlar) tek dosyaya kaydedilir. Dosya "İndirilenler"
+  klasörüne iner; bunu USB belleğe veya ağ klasörüne kopyalayın.
+- Öneri: Her iş günü sonunda veya toplu kayıttan sonra yedek alın. Ana panel,
+  7 gündür yedek alınmadıysa hatırlatır.
+- Geri yüklerken iki seçenek vardır:
+    Değiştir  : Mevcut veriler yerine yedektekiler gelir.
+    Birleştir : Yedekteki kayıtlar eklenir; numarası çakışanlar atlanır.
+  Her iki durumda da işlemden önce mevcut veriler otomatik olarak indirilir.
+- Hatalı veya başka uygulamaya ait JSON dosyaları reddedilir, veriler değişmez.
+
+
+KAĞITTAKİ LİSTEYİ AKTARMA (TOPLU KAYIT)
+--------------------------------------
+Menü > "Toplu Kayıt (Kağıttan)". Her kağıt sayfası = bir kategori.
+Kağıtta raf etiketinin yazdığı her yer için bir satır girin:
+  2-4-17 rafında 1-23 arası → Oda 2, Dolap 4, Raf 17, İlk 1, Son 23
+  2-4-18 rafı 24'ten başlıyorsa → yeni satır, Raf 18, İlk 24 ...
+Kağıtta işaretsiz/eksik numaraları "Hariç tutulacak" alanına yazın (ör. 123-124).
+Önizlemede çakışmalar gösterilir; çakışan numaralar kaydedilmez.
+
+
+ARŞİV DIŞINDAKİ KLASÖRLER (ör. şube müdürü odasında isg-1, isg-2)
+-----------------------------------------------------------------
+Yeni Klasör Kaydı > Fiziksel konum > "Arşiv dışında" seçin:
+  Bulunduğu yer: Şube Müdürü Odası   Ön ek: isg   Sıra No: 1  → isg-1
+Bu numaralar arşiv numaralarından ayrıdır; aynı kategoride arşivde sıra 1
+olsa da isg-1 kaydedilebilir. ISG-1 ile isg-1 aynı numara sayılır.
+Toplu Kayıt ekranında da "Arşiv dışında" seçip "isg, 1-40" gibi girebilirsiniz.
+Fiziksel Arşiv ekranında "Arşiv dışındaki klasörler" bölümünde listelenir.
+Klasör arşive taşınırsa kaydını düzenleyip "Arşivde" seçerek yeni numarasını girin.
+CSV'de: Oda/Dolap/Raf boş bırakılıp "Arşiv Dışı Konum" ve "Ön Ek" sütunları doldurulur.
+
+
+KLASÖR TAŞIMA (TEK TEK VEYA TOPLU)
+---------------------------------
+Tek klasör : Detay penceresi > "Taşı".
+Toplu      : Klasör Ara / Klasör Listesi'nde kutuları işaretleyin (veya "Görünenlerin
+             tümünü seç"), alttaki çubuktan "Taşı".
+Bir raf    : Fiziksel Arşiv'de raf başlığındaki "Rafı taşı" / "Bu raftakileri taşı".
+Yeni yerde boş bıraktığınız alanlar aynı kalır (ör. yalnızca Raf'ı değiştirebilirsiniz).
+Sıra numaraları korunabilir ya da verdiğiniz başlangıçtan itibaren yeniden numaralanır.
+Önizlemede çakışan numaralar gösterilir ve taşınmaz. Eski numara kayıtta saklanır;
+klasör eski numarasıyla da aranabilir.
+
+
+NEREDE KALDIM?
+-------------
+Menü > "Nerede Kaldım?": Şubeyi seçin; her kategoride verilen en büyük numara,
+yeri (ön/arka yüz, kaçıncı raf) ve rafın doluluğu görünür. "Devamını kaydet"
+yeni kayıt formunu o kategori ve rafla açar; sıra numarasını siz girersiniz.
+
+
+DOLAP DÜZENİ (İSTEĞE BAĞLI)
+--------------------------
+Ayarlar > "Dolap düzeni (genel)": ön yüz raf sayısı, arka yüz raf sayısı,
+raf başına klasör. Başlangıç değeri 15 / 15 / 12. Hepsi boş bırakılabilir.
+Farklı bir dolap için: Fiziksel Arşiv > dolabı açın > "Dolap düzenini değiştir".
+Arka yüz rafları ön yüzden devam eder (ön 1-15, arka 16-30).
+
+
+EXCEL / CSV
+-----------
+- Toplu aktarım: "Şablon indir" ile şablonu alın, Excel'de doldurun,
+  "CSV (virgülle ayrılmış)" veya "CSV UTF-8" olarak kaydedip seçin.
+  Önizlemede hatalı / çakışan satırlar gösterilir ve aktarılmaz.
+  Klasör Adı sütunu isteğe bağlıdır; boş bırakılabilir.
+- Dışa aktarma: Bütün klasörler Excel'de açılabilen CSV olarak indirilir.
+  CSV yalnızca klasör listesidir; tam yedek için JSON kullanın.
+
+
+DOSYA YAPISI
+------------
+index.html         Sayfa iskeleti ve sol menü
+css/style.css      Görünüm
+js/storage.js      LocalStorage katmanı (güvenli kaydetme, hata olursa geri alma)
+js/search.js       Türkçe duyarsız arama ve sıralama
+js/records.js      Daire/şube/kategori/klasör işlemleri, doğrulama, çakışma kontrolü
+js/backup.js       JSON yedek/geri yükleme, CSV içe/dışa aktarma
+js/app.js          Ekranlar, form, modal pencereler
+assets/icons/      Uygulama simgesi
+
+
+TELEFONDA UYGULAMA OLARAK KULLANMA
+---------------------------------
+index.html dosyası telefonda doğrudan açılırsa ÇALIŞMAZ (sayfa bozuk görünür).
+Uygulamanın bir web adresinden açılması gerekir:
+
+1. Klasörü ücretsiz bir statik siteye yükleyin (ör. GitHub Pages).
+   Yalnızca uygulama dosyaları yüklenir; arşiv kayıtları her cihazda kalır.
+2. Telefonda adresi bir kez açın:
+   Android/Chrome: ⋮ menü > "Uygulamayı yükle" veya "Ana ekrana ekle"
+   iPhone/Safari:  Paylaş > "Ana Ekrana Ekle"
+3. Uygulama simgeden tam ekran açılır, internetsiz de çalışır.
+
+Telefon ve bilgisayar verileri ayrıdır; JSON yedeğiyle taşıyın ("Birleştir").
+Dosyaları güncellediğinizde service-worker.js içindeki SURUM değerini artırın.
+
+
+YALNIZCA TELEFONDA (İNTERNETE YÜKLEMEDEN) KULLANMA
+-------------------------------------------------
+Yol 1 - Tek dosya: "arsiv-tek-dosya.html" dosyasını telefona atıp açın.
+  Bütün kod bu dosyanın içindedir. Bazı tarayıcılar dosyadan açılan sayfaların
+  veri kaydetmesine izin vermez; bu durumda uygulama "Veriler kaydedilemiyor"
+  uyarısı gösterir. Uyarı çıkmazsa bir kayıt ekleyip tarayıcıyı kapatıp açarak
+  verinin durduğunu kontrol edin.
+
+Yol 2 - Yerel sunucu (Android, en güvenilir yol):
+  1. Play Store'dan yerel HTTP sunucu uygulaması kurun ("Simple HTTP Server" vb.).
+  2. "arsiv-uygulamasi" klasörünü telefona kopyalayıp sunucunun kök klasörü yapın.
+  3. Sunucuyu başlatıp Chrome'da http://localhost:PORT/index.html adresini açın.
+  4. Chrome menüsü > "Uygulamayı yükle". Sonra sunucu kapalıyken de açılır.
+  Port numarasını sonradan değiştirmeyin; değişirse veriler görünmez olur.

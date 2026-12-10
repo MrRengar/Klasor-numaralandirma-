@@ -338,10 +338,59 @@ table.tablo { width: 100%; border-collapse: collapse; font-size: 14px; }
 .mini-ad { font-weight: 600; color: var(--lacivert-koyu); margin-top: 6px; }
 .mini-alt { font-size: 12.5px; color: var(--metin-2); }
 
+/* Dolap düzeni: ön/arka yüz, kapasite */
+.duzen-cubugu { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+  background: var(--lacivert-acik); border-radius: 8px; padding: 8px 12px; margin-bottom: 14px; font-size: 14px; color: var(--lacivert-koyu); }
+.dolap-yuzler { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.dolap-yuzler.tek { grid-template-columns: minmax(0, 1fr); }
+.dolap-yerlesim.genis { grid-template-columns: minmax(0, 1fr); }
+.dolap-yerlesim.genis .dolap-sutun { position: static; }
+.dolap.yogun .raf-bolme { height: 62px; margin-top: 4px; border-bottom-width: 5px; }
+.dolap.yogun .sirt { flex-basis: 17px; }
+.dolap.yogun .sirt span { font-size: 9.5px; margin-top: 3px; }
+.dolap.yogun .sirt::after { height: 8px; bottom: 6px; }
+.dolap.yogun .raf-etiket { flex-basis: 46px; font-size: 11px; }
+.bos-yer { flex: 0 0 17px; height: 70%; border: 1.5px dashed #cdbfa9; border-radius: 2px 2px 0 0; }
+.dolap.tek-raf .bos-yer { flex-basis: 26px; height: 78%; }
+.raf-etiket small.tam { color: var(--uyari); font-weight: 700; }
+.raf-etiket small.fazla { color: var(--hata); font-weight: 700; }
+.mini-yuzler { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+.dolap.mini.yogun .raf-bolme { height: 11px; margin-top: 2px; border-bottom-width: 2px; }
+.dolap.mini.yogun .raf-ic i { flex-basis: 2px; }
+
+/* Nerede kaldım */
+.sube-cipleri { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.kaldim-izgara { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
+.kaldim-izgara .kart { margin-bottom: 0; }
+.kaldim-ana { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.kaldim-doluluk { margin-top: 8px; padding: 7px 10px; border-radius: 6px; font-size: 14px; }
+.kaldim-doluluk.tamam { background: var(--basari-zemin); color: var(--basari); }
+.kaldim-doluluk.uyari { background: var(--uyari-zemin); color: var(--uyari); }
+.kaldim-dis { margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--cizgi); display: flex; flex-direction: column; gap: 6px; }
+
+/* ---------- Seçim ve taşıma ---------- */
+.sec-kutu { display: inline-flex; align-items: center; margin-right: 8px; vertical-align: middle; cursor: pointer; }
+.sec-kutu input, .tumunu-sec input { width: 18px; height: 18px; accent-color: var(--lacivert); cursor: pointer; }
+.tumunu-sec { margin: 0 0 8px 2px; font-size: 13.5px; }
+.no-hucre { white-space: nowrap; }
+.eski-no { font-size: 11.5px; color: var(--metin-3); margin-top: 2px; }
+.tablo tr.secili, .sik-satir.secili { background: #eef4ff !important; }
+.secim-cubugu {
+  position: fixed; left: 50%; transform: translateX(-50%); bottom: 18px; z-index: 60;
+  display: flex; align-items: center; gap: 10px; background: var(--metin); color: #fff;
+  padding: 8px 10px 8px 16px; border-radius: 12px; box-shadow: 0 8px 28px rgba(0, 0, 0, .25); white-space: nowrap;
+}
+.secim-cubugu .dugme { min-height: 36px; }
+.secim-cubugu .dugme:not(.ana) { background: transparent; color: #fff; border-color: rgba(255, 255, 255, .4); }
+.tasi-liste { display: flex; flex-wrap: wrap; gap: 6px; max-height: 180px; overflow: auto; }
+.tasi-oge { background: var(--yuzey-2); border: 1px solid var(--cizgi); border-radius: 6px; padding: 3px 8px; font-size: 13px; }
+.sik-grup-ust { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.sik-grup-ust .dugme { min-height: 30px; padding: 3px 8px; font-size: 12.5px; }
+
 /* ---------- Sıkışık klasör listesi ---------- */
 .sik-liste { background: #fff; border: 1px solid var(--cizgi); border-radius: 8px; overflow: hidden; }
 .sik-satir {
-  display: grid; grid-template-columns: 5px 34px auto minmax(0, 1fr) auto; align-items: center; gap: 8px;
+  display: grid; grid-template-columns: 5px 22px 34px auto minmax(0, 1fr) auto; align-items: center; gap: 8px;
   padding: 5px 10px 5px 0; border-bottom: 1px solid #eef1f5; cursor: pointer; font-size: 14px; min-height: 36px;
 }
 .sik-satir:last-child { border-bottom: 0; }
@@ -447,7 +496,7 @@ dl.detay dd { margin: 0; white-space: pre-wrap; word-break: break-word; }
 .toplu-sil { min-height: 38px; padding: 4px; }
 
 /* ---------- Hızlı işlem düğmeleri (ana panel) ---------- */
-.hizli-islemler { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 18px; }
+.hizli-islemler { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-bottom: 18px; }
 .hizli-islem {
   display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 58px; padding: 10px 14px;
   background: #fff; border: 1px solid var(--cizgi); border-radius: 10px; box-shadow: var(--golge);
@@ -504,7 +553,10 @@ dl.detay dd { margin: 0; white-space: pre-wrap; word-break: break-word; }
   .sirt span { font-size: 10px; }
   .dolap.tek-raf .sirt { flex-basis: 23px; }
   .mini-dolaplar { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-  .sik-satir { grid-template-columns: 5px 30px auto minmax(0, 1fr); font-size: 14.5px; min-height: 40px; }
+  .sik-satir { grid-template-columns: 5px 24px 30px auto minmax(0, 1fr); font-size: 14.5px; min-height: 42px; }
+  .sik-satir .sec-kutu { margin-right: 0; }
+  .secim-cubugu { bottom: calc(76px + env(safe-area-inset-bottom)); left: 10px; right: 10px; transform: none; justify-content: space-between; }
+  .secim-cubugu .dugme { padding: 6px 10px; }
   .sik-kat { display: none; }
 
   /* Toplu kayıt: oda/dolap/raf üstte, ilk/son altta */
@@ -555,6 +607,10 @@ dl.detay dd { margin: 0; white-space: pre-wrap; word-break: break-word; }
 
   /* Ana panel */
   .hizli-islemler { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .hizli-islemler .hizli-islem.ana { grid-column: 1 / -1; }
+  .dolap-yuzler { grid-template-columns: minmax(0, 1fr); }
+  .kaldim-izgara { grid-template-columns: minmax(0, 1fr); }
+  .duzen-cubugu { font-size: 13px; }
   .hizli-islem { min-height: 64px; font-size: 15px; }
   .istatistikler { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
   .istatistik { padding: 8px 8px; }
@@ -646,6 +702,9 @@ dl.detay dd { margin: 0; white-space: pre-wrap; word-break: break-word; }
         <a href="#/fiziksel" data-rota="fiziksel">
           <svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M4 9h16M4 15h16M10 6h4M10 12h4M10 18h4"/></svg>
           Fiziksel Arşiv</a>
+        <a href="#/kaldim" data-rota="kaldim">
+          <svg viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg>
+          Nerede Kaldım?</a>
         <div class="menu-ayrac">Organizasyon</div>
         <a href="#/daireler" data-rota="daireler">
           <svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg>
@@ -730,7 +789,10 @@ var Storage = (function () {
       hizliKayit: true,
       konumKoru: true,
       sonSecim: { daireId: '', subeId: '', kategoriId: '', odaNo: '', dolapNo: '', rafNo: '' },
-      sonYedekTarihi: null
+      sonYedekTarihi: null,
+      // Dolap düzeni (isteğe bağlı): her yüzdeki raf sayısı ve raf başına klasör kapasitesi
+      dolapVarsayilan: { onRaf: 15, arkaRaf: 15, kapasite: 12 },
+      kaldimSubeId: ''
     };
   }
 
@@ -742,6 +804,7 @@ var Storage = (function () {
       kategoriler: [],
       klasorler: [],
       silinenNumaralar: [],
+      dolapAyarlari: {},
       ayarlar: varsayilanAyarlar()
     };
   }
@@ -756,6 +819,8 @@ var Storage = (function () {
     var a = (d.ayarlar && typeof d.ayarlar === 'object') ? d.ayarlar : {};
     Object.keys(va).forEach(function (k) { if (a[k] === undefined) a[k] = va[k]; });
     if (!a.sonSecim || typeof a.sonSecim !== 'object') a.sonSecim = va.sonSecim;
+    if (!a.dolapVarsayilan || typeof a.dolapVarsayilan !== 'object') a.dolapVarsayilan = va.dolapVarsayilan;
+    if (!d.dolapAyarlari || typeof d.dolapAyarlari !== 'object' || Array.isArray(d.dolapAyarlari)) d.dolapAyarlari = {};
     d.ayarlar = a;
     // Konum türü sonradan eklendi: eski kayıtlar arşivde sayılır
     d.klasorler.forEach(function (k) {
@@ -999,6 +1064,7 @@ var Search = (function () {
         subeAd: sM[k.subeId] ? sM[k.subeId].ad : '—',
         kategoriAd: kM[k.kategoriId] ? kM[k.kategoriId].ad : '—'
       };
+      x.eski = (k.gecmis || []).map(function (g) { return normalize(g.eskiNumara); });
       x.metin = normalize([k.konumTuru === 'birim' ? k.tamNumara + ' ' + k.konumAdi : '', k.klasorAdi, k.aciklama, k.notlar, x.daireAd, x.subeAd, x.kategoriAd].join(' | '));
       idHarita[k.id] = x;
       return x;
@@ -1020,6 +1086,9 @@ var Search = (function () {
   function tokenEslesir(t, x) {
     var k = x.k;
     var parcalar = [k.odaNo, k.dolapNo, k.rafNo, k.klasorNo];
+
+    // Taşınmış klasör eski numarasıyla da bulunur
+    if (x.eski.length && x.eski.indexOf(t) !== -1) return true;
 
     // Numara kalıbı: 1-3, 1-3-1, 1-3-1-10 (son parça yazılırken önek eşleşir)
     if (/^\d+(-\d*)+$/.test(t)) {
@@ -1583,6 +1652,7 @@ var Records = (function () {
 
       var zaman = Storage.simdi();
       if (mevcut) {
+        if (numaraDegisti) gecmiseEkle(mevcut, zaman);
         Object.keys(t).forEach(function (a) { mevcut[a] = t[a]; });
         mevcut.guncellemeTarihi = zaman;
         return mevcut;
@@ -1732,6 +1802,242 @@ var Records = (function () {
   }
 
   // ---------------------------------------------------------------
+  // Dolap düzeni (isteğe bağlı ayarlar)
+  //   Ön yüz rafları 1..onRaf, arka yüz rafları onRaf+1..onRaf+arkaRaf olarak numaralanır.
+  //   Boş bırakılan değer null olarak saklanır; hiçbir alan zorunlu değildir.
+  // ---------------------------------------------------------------
+  function ayarSayisi(x, enFazla, etiket) {
+    var s = String(x === undefined || x === null ? '' : x).trim();
+    if (s === '') return null;
+    if (!/^\d{1,4}$/.test(s)) throw new Error(etiket + ' yalnızca rakam olabilir (boş da bırakabilirsiniz).');
+    var n = parseInt(s, 10);
+    if (n > enFazla) throw new Error(etiket + ' en fazla ' + enFazla + ' olabilir.');
+    return n;
+  }
+
+  function ayarTemizle(g) {
+    return {
+      onRaf: ayarSayisi(g.onRaf, 200, 'Ön yüz raf sayısı'),
+      arkaRaf: ayarSayisi(g.arkaRaf, 200, 'Arka yüz raf sayısı'),
+      kapasite: ayarSayisi(g.kapasite, 500, 'Raf kapasitesi')
+    };
+  }
+
+  function dolapAnahtari(oda, dolap) { return oda + '-' + dolap; }
+
+  /** Dolabın geçerli düzeni: dolaba özel değer, yoksa genel varsayılan, o da yoksa null. */
+  function dolapAyari(oda, dolap) {
+    var v = V();
+    var ozel = v.dolapAyarlari[dolapAnahtari(oda, dolap)] || null;
+    var gv = v.ayarlar.dolapVarsayilan || {};
+    function sec(a) { return ozel && ozel[a] !== null && ozel[a] !== undefined ? ozel[a] : (gv[a] !== undefined ? gv[a] : null); }
+    var sonuc = { onRaf: sec('onRaf'), arkaRaf: sec('arkaRaf'), kapasite: sec('kapasite'), ozel: ozel, varsayilan: gv };
+    if (!sonuc.onRaf) sonuc.arkaRaf = sonuc.arkaRaf || null;
+    return sonuc;
+  }
+
+  /** Raf numarasının hangi yüzde, kaçıncı raf olduğu (düzen biliniyorsa) */
+  function rafYuzu(oda, dolap, raf) {
+    var a = dolapAyari(oda, dolap);
+    if (!a.onRaf) return null;
+    if (raf <= a.onRaf) return { yuz: 'on', sira: raf, ad: 'Ön yüz' };
+    if (a.arkaRaf && raf <= a.onRaf + a.arkaRaf) return { yuz: 'arka', sira: raf - a.onRaf, ad: 'Arka yüz' };
+    return { yuz: 'disinda', sira: raf, ad: 'Tanımlı rafların dışında' };
+  }
+
+  function dolapAyariKaydet(oda, dolap, g) {
+    return Storage.guncelle(function (v) {
+      var t = ayarTemizle(g);
+      var k = dolapAnahtari(oda, dolap);
+      if (t.onRaf === null && t.arkaRaf === null && t.kapasite === null) delete v.dolapAyarlari[k];
+      else v.dolapAyarlari[k] = t;
+      return t;
+    });
+  }
+
+  function dolapVarsayilanKaydet(g) {
+    return Storage.guncelle(function (v) {
+      v.ayarlar.dolapVarsayilan = ayarTemizle(g);
+      return v.ayarlar.dolapVarsayilan;
+    });
+  }
+
+  // ---------------------------------------------------------------
+  // "Nerede kaldım": bir şubenin her kategorisinde verilen son numara
+  // ---------------------------------------------------------------
+  function sonNumaralar(subeId) {
+    var v = V();
+    var kats = kategoriler(subeId);
+    return kats.map(function (c) {
+      var liste = v.klasorler.filter(function (k) { return k.kategoriId === c.id; });
+      var arsiv = liste.filter(arsivMi);
+      var enBuyuk = null, sonEklenen = null;
+      arsiv.forEach(function (k) {
+        if (!enBuyuk || k.klasorNo > enBuyuk.klasorNo) enBuyuk = k;
+      });
+      liste.forEach(function (k) {
+        if (!sonEklenen || k.kayitTarihi > sonEklenen.kayitTarihi) sonEklenen = k;
+      });
+      var raf = null;
+      if (enBuyuk) {
+        var ayni = v.klasorler.filter(function (k) {
+          return arsivMi(k) && k.odaNo === enBuyuk.odaNo && k.dolapNo === enBuyuk.dolapNo && k.rafNo === enBuyuk.rafNo;
+        }).length;
+        var ay = dolapAyari(enBuyuk.odaNo, enBuyuk.dolapNo);
+        raf = { dolu: ayni, kapasite: ay.kapasite, yuz: rafYuzu(enBuyuk.odaNo, enBuyuk.dolapNo, enBuyuk.rafNo),
+          toplamRaf: ay.onRaf ? ay.onRaf + (ay.arkaRaf || 0) : null };
+      }
+      // Arşiv dışı: ön ek başına en büyük numara
+      var onEkler = {};
+      liste.filter(function (k) { return !arsivMi(k); }).forEach(function (k) {
+        var a = Search.normalize(k.onEk);
+        if (!onEkler[a] || k.klasorNo > onEkler[a].klasorNo) onEkler[a] = k;
+      });
+      return {
+        kategori: c,
+        toplam: liste.length,
+        arsivSayisi: arsiv.length,
+        enBuyuk: enBuyuk,
+        raf: raf,
+        sonEklenen: sonEklenen,
+        disari: Object.keys(onEkler).map(function (a) { return onEkler[a]; })
+          .sort(function (x, y) { return x.onEk.localeCompare(y.onEk, 'tr'); })
+      };
+    });
+  }
+
+  // ---------------------------------------------------------------
+  // Taşıma (tek klasör veya toplu)
+  // ---------------------------------------------------------------
+  /** Klasörün eski numarasını ve yerini geçmişe yazar (son 20 kayıt tutulur). */
+  function gecmiseEkle(k, zaman) {
+    if (!Array.isArray(k.gecmis)) k.gecmis = [];
+    k.gecmis.push({
+      tarih: zaman || Storage.simdi(),
+      eskiNumara: k.tamNumara,
+      eskiKonum: arsivMi(k) ? 'Oda ' + k.odaNo + ' · Dolap ' + k.dolapNo + ' · Raf ' + k.rafNo : 'Arşiv dışı: ' + k.konumAdi
+    });
+    if (k.gecmis.length > 20) k.gecmis.splice(0, k.gecmis.length - 20);
+  }
+
+  /**
+   * Taşıma planı. Veriyi değiştirmez.
+   * hedef: { konumTuru, odaNo, dolapNo, rafNo, konumAdi, onEk, siraModu: 'koru'|'yeni', baslangic }
+   *   Boş bırakılan oda/dolap/raf/konum/ön ek alanları klasörün mevcut değeriyle aynı kalır.
+   */
+  function tasimaPlani(idler, hedef) {
+    var v = V();
+    var hatalar = [];
+    var secili = {};
+    idler.forEach(function (id) { secili[id] = true; });
+    var klasorlerim = v.klasorler.filter(function (k) { return secili[k.id]; })
+      .sort(function (a, b) { return Search.numaraKarsilastir(a, b); });
+    if (!klasorlerim.length) hatalar.push('Taşınacak klasör seçilmedi.');
+    var birim = hedef.konumTuru === 'birim';
+
+    function sayiVeyaBos(x, etiket) {
+      if (bos(x)) return null;
+      var n = sayiAl(x);
+      if (n === null) hatalar.push(etiket + ' yalnızca rakamlardan oluşmalıdır.');
+      return n;
+    }
+    var hOda = birim ? null : sayiVeyaBos(hedef.odaNo, 'Oda numarası');
+    var hDolap = birim ? null : sayiVeyaBos(hedef.dolapNo, 'Dolap numarası');
+    var hRaf = birim ? null : sayiVeyaBos(hedef.rafNo, 'Raf numarası');
+    var hKonum = birim ? adTemizle(hedef.konumAdi) : '';
+    var hOnEk = birim ? String(hedef.onEk || '').trim() : '';
+    if (hOnEk && !ONEK_DESENI.test(hOnEk)) hatalar.push('Ön ek harfle başlamalı; boşluk ve tire içermemeli (ör. isg).');
+    if (hKonum.length > 150) hatalar.push('Konum adı en fazla 150 karakter olabilir.');
+    var yeniSira = hedef.siraModu === 'yeni';
+    var bas = yeniSira ? sayiAl(hedef.baslangic) : null;
+    if (yeniSira && bas === null) hatalar.push('Yeni sıra numaraları için başlangıç numarasını girin.');
+    if (hatalar.length) return { hatalar: hatalar, satirlar: [], sayac: { tasinacak: 0, cakisma: 0, ayni: 0, eksik: 0 } };
+
+    // Taşınmayan klasörlerin numaraları
+    var fiziksel = {}, sira = {};
+    v.klasorler.forEach(function (k) {
+      if (secili[k.id]) return;
+      fiziksel[numaraAnahtari(k.tamNumara)] = k;
+      sira[siraAnahtari(k)] = k;
+    });
+    var planNo = {}, planSira = {};
+    var satirlar = klasorlerim.map(function (k, i) {
+      var y = {
+        daireId: k.daireId, subeId: k.subeId, kategoriId: k.kategoriId,
+        konumTuru: birim ? 'birim' : 'arsiv',
+        klasorNo: yeniSira ? bas + i : k.klasorNo
+      };
+      var eksik = [];
+      if (birim) {
+        y.odaNo = null; y.dolapNo = null; y.rafNo = null;
+        y.konumAdi = hKonum || (!arsivMi(k) ? k.konumAdi : '');
+        y.onEk = hOnEk || (!arsivMi(k) ? k.onEk : '');
+        if (!y.konumAdi) eksik.push('konum adı');
+        if (!y.onEk) eksik.push('ön ek');
+        y.tamNumara = eksik.length ? '' : birimNumara(y.onEk, y.klasorNo);
+      } else {
+        y.konumAdi = ''; y.onEk = '';
+        y.odaNo = hOda !== null ? hOda : (arsivMi(k) ? k.odaNo : null);
+        y.dolapNo = hDolap !== null ? hDolap : (arsivMi(k) ? k.dolapNo : null);
+        y.rafNo = hRaf !== null ? hRaf : (arsivMi(k) ? k.rafNo : null);
+        if (y.odaNo === null) eksik.push('oda');
+        if (y.dolapNo === null) eksik.push('dolap');
+        if (y.rafNo === null) eksik.push('raf');
+        y.tamNumara = eksik.length ? '' : tamNumara(y.odaNo, y.dolapNo, y.rafNo, y.klasorNo);
+      }
+      var satir = { k: k, yeni: y, durum: 'tasinacak', mesaj: '' };
+      if (eksik.length) {
+        satir.durum = 'eksik';
+        satir.mesaj = 'Klasör arşiv ' + (birim ? 'içinde' : 'dışında') + '; yeni ' + eksik.join(', ') + ' girilmeli.';
+        return satir;
+      }
+      var na = numaraAnahtari(y.tamNumara), sa = siraAnahtari(y);
+      if (na === numaraAnahtari(k.tamNumara) && y.konumTuru === (k.konumTuru || 'arsiv') && (y.konumAdi || '') === (k.konumAdi || '')) {
+        satir.durum = 'ayni'; satir.mesaj = 'Yeri değişmiyor.';
+      } else if (fiziksel[na]) {
+        satir.durum = 'cakisma'; satir.mesaj = y.tamNumara + ' numarası başka bir klasörde ("' + adGoster(fiziksel[na]) + '").';
+      } else if (sira[sa]) {
+        satir.durum = 'cakisma'; satir.mesaj = 'Bu kategoride ' + y.klasorNo + ' sıra numarası başka bir klasörde (' + sira[sa].tamNumara + ').';
+      } else if (planNo[na] || planSira[sa]) {
+        satir.durum = 'cakisma'; satir.mesaj = 'Seçilen klasörlerden ikisi aynı numaraya düşüyor.';
+      }
+      if (satir.durum !== 'cakisma') { planNo[na] = true; planSira[sa] = true; }
+      return satir;
+    });
+    var say = function (d) { return satirlar.filter(function (x) { return x.durum === d; }).length; };
+    return { hatalar: [], satirlar: satirlar, sayac: { tasinacak: say('tasinacak'), cakisma: say('cakisma'), ayni: say('ayni'), eksik: say('eksik') } };
+  }
+
+  /** Planı uygular. Yalnızca "taşınacak" durumundaki klasörler taşınır. */
+  function tasimaUygula(plan) {
+    if (plan.hatalar.length) throw new Error(plan.hatalar.join('\n'));
+    return Storage.guncelle(function (v) {
+      var tasinacak = plan.satirlar.filter(function (x) { return x.durum === 'tasinacak'; });
+      var idler = {};
+      tasinacak.forEach(function (x) { idler[x.k.id] = true; });
+      // Önizlemeden sonra veri değişmiş olabilir: taşınmayanlarla son bir kez karşılaştır
+      var fiziksel = {}, sira = {};
+      v.klasorler.forEach(function (k) {
+        if (idler[k.id]) return;
+        fiziksel[numaraAnahtari(k.tamNumara)] = true;
+        sira[siraAnahtari(k)] = true;
+      });
+      var z = Storage.simdi(), tasinan = 0, atlanan = 0;
+      tasinacak.forEach(function (x) {
+        var k = bul(v.klasorler, x.k.id);
+        var na = numaraAnahtari(x.yeni.tamNumara), sa = siraAnahtari(x.yeni);
+        if (!k || fiziksel[na] || sira[sa]) { atlanan++; return; }
+        gecmiseEkle(k, z);
+        ['konumTuru', 'konumAdi', 'onEk', 'odaNo', 'dolapNo', 'rafNo', 'klasorNo', 'tamNumara'].forEach(function (a) { k[a] = x.yeni[a]; });
+        k.guncellemeTarihi = z;
+        fiziksel[na] = true; sira[sa] = true;
+        tasinan++;
+      });
+      return { tasinan: tasinan, atlanan: atlanan };
+    });
+  }
+
+  // ---------------------------------------------------------------
   // İstatistik ve listeler
   // ---------------------------------------------------------------
   function istatistik() {
@@ -1840,6 +2146,8 @@ var Records = (function () {
   return {
     arsivMi: arsivMi, birimNumara: birimNumara, numaraAnahtari: numaraAnahtari, siraAnahtari: siraAnahtari, ONEK_DESENI: ONEK_DESENI,
     disKonumlar: disKonumlar, konumdakiler: konumdakiler, kullanilanlar: kullanilanlar,
+    dolapAyari: dolapAyari, rafYuzu: rafYuzu, dolapAyariKaydet: dolapAyariKaydet, dolapVarsayilanKaydet: dolapVarsayilanKaydet,
+    sonNumaralar: sonNumaralar, tasimaPlani: tasimaPlani, tasimaUygula: tasimaUygula,
     daireler: daireler, subeler: subeler, kategoriler: kategoriler,
     daire: daire, sube: sube, kategori: kategori, klasor: klasor,
     daireEkle: daireEkle, subeEkle: subeEkle, kategoriEkle: kategoriEkle,
@@ -2069,6 +2377,7 @@ var Backup = (function () {
     // Bu bilgisayardaki tercihler korunur
     yeni.ayarlar.hizliKayit = Storage.veri().ayarlar.hizliKayit;
     yeni.ayarlar.konumKoru = Storage.veri().ayarlar.konumKoru;
+    if (!dogrulanmis.veri.ayarlar || !dogrulanmis.veri.ayarlar.dolapVarsayilan) yeni.ayarlar.dolapVarsayilan = Storage.veri().ayarlar.dolapVarsayilan;
     Storage.tumunuDegistir(yeni);
   }
 
@@ -2079,7 +2388,7 @@ var Backup = (function () {
   function birlestirmePlani(dogrulanmis) {
     var g = dogrulanmis.veri;
     var v = Storage.veri();
-    var plan = { yeniDaire: [], yeniSube: [], yeniKategori: [], eklenecek: [], atlanan: [], ayniKayit: 0 };
+    var plan = { yeniDaire: [], yeniSube: [], yeniKategori: [], eklenecek: [], atlanan: [], ayniKayit: 0, dolapAyarlari: g.dolapAyarlari || {} };
 
     function idIle(liste, id) { for (var i = 0; i < liste.length; i++) if (liste[i].id === id) return liste[i]; return null; }
 
@@ -2169,6 +2478,9 @@ var Backup = (function () {
       plan.yeniSube.forEach(function (x) { v.subeler.push(x); });
       plan.yeniKategori.forEach(function (x) { v.kategoriler.push(x); });
       plan.eklenecek.forEach(function (x) { v.klasorler.push(x); });
+      Object.keys(plan.dolapAyarlari || {}).forEach(function (k) {
+        if (!v.dolapAyarlari[k]) v.dolapAyarlari[k] = plan.dolapAyarlari[k];
+      });
       return plan.eklenecek.length;
     });
   }
@@ -2582,7 +2894,8 @@ var Backup = (function () {
     yukle: '<svg viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M4 17v3h16v-3"/></svg>',
     kapat: '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>',
     raf: '<svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M4 9h16M4 15h16M10 6h4M10 12h4M10 18h4"/></svg>',
-    filtre: '<svg viewBox="0 0 24 24"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg>'
+    filtre: '<svg viewBox="0 0 24 24"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg>',
+    bayrak: '<svg viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg>'
   };
 
   // =================================================================
@@ -2784,6 +3097,7 @@ var Backup = (function () {
       icerik.innerHTML = '<div class="hata-kutusu"><b>Ekran yüklenirken bir hata oluştu.</b><br>' + esc(e.message) + '</div>';
     }
     yanAltGuncelle();
+    secimCubuguGuncelle();
     window.scrollTo(0, 0);
   }
 
@@ -3039,6 +3353,62 @@ var Backup = (function () {
   }
 
   /** Klasör sonuç tablosu. liste: Search sonuç nesneleri {k, daireAd, subeAd, kategoriAd} */
+  // ---------------------------------------------------------------
+  // Klasör seçimi (toplu taşıma için). Seçim ekranlar arasında korunur.
+  // ---------------------------------------------------------------
+  var secim = {};
+  function seciliIdler() {
+    return Object.keys(secim).filter(function (id) { return secim[id] && Records.klasor(id); });
+  }
+  function secimKutusu(id) {
+    return '<label class="sec-kutu" title="Seç"><input type="checkbox" data-sec="' + esc(id) + '"' + (secim[id] ? ' checked' : '') + '></label>';
+  }
+  function tumunuSecKutusu() {
+    return '<label class="onay-kutusu tumunu-sec"><input type="checkbox" data-sec-tumu> Görünenlerin tümünü seç</label>';
+  }
+  function secimCubuguGuncelle() {
+    var cubuk = document.getElementById('secimCubugu');
+    if (!cubuk) {
+      cubuk = document.createElement('div');
+      cubuk.id = 'secimCubugu';
+      cubuk.className = 'secim-cubugu';
+      document.body.appendChild(cubuk);
+    }
+    var n = seciliIdler().length;
+    var gizle = !n || rotaCoz().ad === 'tasi';
+    cubuk.classList.toggle('gizli', gizle);
+    if (gizle) return;
+    cubuk.innerHTML = '<span><b>' + n + '</b> klasör seçildi</span>' +
+      '<button type="button" class="dugme ana" data-secim="tasi">Taşı</button>' +
+      '<button type="button" class="dugme" data-secim="temizle">Seçimi temizle</button>';
+  }
+  document.addEventListener('change', function (e) {
+    var t = e.target;
+    if (t.hasAttribute && t.hasAttribute('data-sec')) {
+      var id = t.getAttribute('data-sec');
+      if (t.checked) secim[id] = true; else delete secim[id];
+      var tr = t.closest('tr, .sik-satir');
+      if (tr) tr.classList.toggle('secili', t.checked);
+      secimCubuguGuncelle();
+    } else if (t.hasAttribute && t.hasAttribute('data-sec-tumu')) {
+      var kap = t.closest('.secim-alani') || icerik;
+      $$('input[data-sec]', kap).forEach(function (cb) {
+        cb.checked = t.checked;
+        var id2 = cb.getAttribute('data-sec');
+        if (t.checked) secim[id2] = true; else delete secim[id2];
+        var tr2 = cb.closest('tr, .sik-satir');
+        if (tr2) tr2.classList.toggle('secili', t.checked);
+      });
+      secimCubuguGuncelle();
+    }
+  });
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-secim]');
+    if (!b) return;
+    if (b.getAttribute('data-secim') === 'tasi') git('tasi');
+    else { secim = {}; $$('input[data-sec]').forEach(function (cb) { cb.checked = false; }); $$('.secili').forEach(function (x) { x.classList.remove('secili'); }); secimCubuguGuncelle(); }
+  });
+
   function klasorTablosu(liste, o) {
     o = o || {};
     var s = o.siralama;
@@ -3053,8 +3423,11 @@ var Backup = (function () {
       '<th style="text-align:right">İşlemler</th></tr></thead><tbody>';
     var satirlar = liste.map(function (x) {
       var k = x.k;
-      return '<tr data-id="' + esc(k.id) + '"' + (o.vurgu === k.id ? ' class="vurgulu"' : '') + '>' +
-        '<td><button type="button" class="numara-rozet" data-islem="kopyala" data-no="' + esc(k.tamNumara) + '" title="Kopyalamak için tıklayın">' + esc(k.tamNumara) + '</button></td>' +
+      var sinif = (o.vurgu === k.id ? 'vurgulu ' : '') + (o.secim && secim[k.id] ? 'secili' : '');
+      return '<tr data-id="' + esc(k.id) + '"' + (sinif ? ' class="' + sinif + '"' : '') + '>' +
+        '<td class="no-hucre">' + (o.secim ? secimKutusu(k.id) : '') +
+        '<button type="button" class="numara-rozet" data-islem="kopyala" data-no="' + esc(k.tamNumara) + '" title="Kopyalamak için tıklayın">' + esc(k.tamNumara) + '</button>' +
+        (k.gecmis && k.gecmis.length ? '<div class="eski-no">eski: ' + esc(k.gecmis[k.gecmis.length - 1].eskiNumara) + '</div>' : '') + '</td>' +
         '<td class="org-hucre m-gizle">' + esc(x.daireAd) + '</td>' +
         '<td class="org-hucre" data-etiket="Şube">' + esc(x.subeAd) + '</td>' +
         '<td class="org-hucre" data-etiket="Kategori">' + esc(x.kategoriAd) + '</td>' +
@@ -3068,7 +3441,7 @@ var Backup = (function () {
         (o.sil ? '<button type="button" class="dugme kucuk tehlike" data-islem="sil" data-id="' + esc(k.id) + '">Sil</button>' : '') +
         '</td></tr>';
     }).join('');
-    return bas + satirlar + '</tbody></table></div>';
+    return '<div class="secim-alani">' + (o.secim ? tumunuSecKutusu() : '') + bas + satirlar + '</tbody></table></div></div>';
   }
 
   function bosDurum(baslik, metin, dugmeHtml) {
@@ -3094,6 +3467,9 @@ var Backup = (function () {
       '<dt>Açıklama</dt><dd>' + (k.aciklama ? esc(k.aciklama) : '<span class="soluk">—</span>') + '</dd>' +
       '<dt>Dosya tarih aralığı</dt><dd>' + esc(tarihAraligi) + '</dd>' +
       '<dt>Ek notlar</dt><dd>' + (k.notlar ? esc(k.notlar) : '<span class="soluk">—</span>') + '</dd>' +
+      (k.gecmis && k.gecmis.length ? '<dt>Önceki numaraları</dt><dd>' + k.gecmis.slice().reverse().map(function (g) {
+        return '<b>' + esc(g.eskiNumara) + '</b> <span class="kucuk-metin">(' + esc(g.eskiKonum) + ' · ' + esc(tarihGoster(g.tarih)) + ' tarihine kadar)</span>';
+      }).join('<br>') + '</dd>' : '') +
       '<dt>Kayıt tarihi</dt><dd>' + esc(tarihSaatGoster(k.kayitTarihi)) + '</dd>' +
       '<dt>Son güncelleme</dt><dd>' + esc(tarihSaatGoster(k.guncellemeTarihi)) + '</dd>' +
       '</dl>' +
@@ -3101,6 +3477,7 @@ var Backup = (function () {
       '<button type="button" class="dugme tehlike" data-islem="sil" data-id="' + esc(k.id) + '">Sil</button>' +
       '<a class="dugme" href="' + rafAdresi(k, true) + '">' + (Records.arsivMi(k) ? 'Rafta göster' : 'Konumda göster') + '</a>' +
       '<button type="button" class="dugme" data-islem="kopyala" data-no="' + esc(k.tamNumara) + '">Numarayı kopyala</button>' +
+      '<button type="button" class="dugme" data-islem="tasi" data-id="' + esc(k.id) + '">Taşı</button>' +
       '<button type="button" class="dugme ana" data-islem="duzenle" data-id="' + esc(k.id) + '">Düzenle</button>' +
       '</div>';
     modalAc({ baslik: 'Klasör Detayı', govde: govde, genis: true });
@@ -3138,6 +3515,7 @@ var Backup = (function () {
 
   // Bütün ekranlar için ortak tıklama işlemleri
   document.addEventListener('click', function (e) {
+    if (e.target.closest('.sec-kutu, .tumunu-sec')) return;   // seçim kutusu satırın detayını açmasın
     var el = e.target.closest('[data-islem]');
     if (!el) return;
     var id = el.getAttribute('data-id');
@@ -3147,6 +3525,7 @@ var Backup = (function () {
       case 'duzenle': git('duzenle?id=' + encodeURIComponent(id)); break;
       case 'sil': klasorSilAkisi(id); break;
       case 'json-yedek': jsonYedekAl(); break;
+      case 'tasi': secim = {}; secim[id] = true; git('tasi'); break;
     }
   });
 
@@ -3200,6 +3579,7 @@ var Backup = (function () {
       '<a class="hizli-islem ana" href="#/yeni">' + IKON.arti + '<span>Yeni Klasör</span></a>' +
       '<a class="hizli-islem" href="#/ara">' + IKON.ara + '<span>Klasör Ara</span></a>' +
       '<a class="hizli-islem" href="#/fiziksel">' + IKON.raf + '<span>Fiziksel Arşiv</span></a>' +
+      '<a class="hizli-islem" href="#/kaldim">' + IKON.bayrak + '<span>Nerede Kaldım?</span></a>' +
       '<button type="button" class="hizli-islem" data-islem="json-yedek">' + IKON.indir + '<span>Yedek Al</span></button>' +
       '</div>' +
       baslangic + yedekUyarisi +
@@ -3329,7 +3709,7 @@ var Backup = (function () {
       kap.innerHTML = bilgi + '<div class="kart">' + bosDurum('Sonuç bulunamadı', 'Farklı bir numara veya kelime deneyin ya da filtreleri temizleyin.') + '</div>';
       return;
     }
-    kap.innerHTML = bilgi + klasorTablosu(liste.slice(0, ARAMA_SINIRI), { siralama: araDurum.siralama });
+    kap.innerHTML = bilgi + klasorTablosu(liste.slice(0, ARAMA_SINIRI), { siralama: araDurum.siralama, secim: true });
   }
 
   // =================================================================
@@ -3372,6 +3752,10 @@ var Backup = (function () {
       };
       if (p.oda !== undefined) { bas.konumTuru = 'arsiv'; bas.odaNo = p.oda; bas.dolapNo = p.dolap || ''; bas.rafNo = p.raf || ''; }
       if (p.konum !== undefined) { bas.konumTuru = 'birim'; bas.konumAdi = p.konum; bas.onEk = p.onek || bas.onEk; }
+      if (p.kat) {
+        var pk = Records.kategori(p.kat);
+        if (pk) { bas.daireId = pk.daireId; bas.subeId = pk.subeId; bas.kategoriId = pk.id; }
+      }
     }
 
     icerik.innerHTML =
@@ -4052,6 +4436,125 @@ var Backup = (function () {
   };
 
   // =================================================================
+  // 4b. Taşıma (tek klasör veya toplu)
+  // =================================================================
+  var tasimaDurum = { konumTuru: '', odaNo: '', dolapNo: '', rafNo: '', konumAdi: '', onEk: '', siraModu: 'koru', baslangic: '' };
+
+  GORUNUMLER.tasi = function () {
+    var idler = seciliIdler();
+    if (!idler.length) {
+      icerik.innerHTML = '<div class="sayfa-baslik"><div><h1>Klasör Taşı</h1></div></div><div class="kart">' +
+        bosDurum('Taşınacak klasör seçilmedi', 'Klasör Ara veya Klasör Listesi’nde klasörlerin yanındaki kutuları işaretleyin; tek klasör için detay penceresindeki “Taşı”ya, bir rafın tamamı için Fiziksel Arşiv’deki “Rafı taşı”ya dokunun.',
+          '<a class="dugme ana" href="#/liste">Klasör Listesi’ne git</a>') + '</div>';
+      return;
+    }
+    var klasorlerim = idler.map(Records.klasor).sort(Search.numaraKarsilastir);
+    var T = tasimaDurum;
+    var hepsiDisarida = klasorlerim.every(function (k) { return !Records.arsivMi(k); });
+    if (!T.konumTuru) T.konumTuru = hepsiDisarida ? 'birim' : 'arsiv';
+    var tek = klasorlerim.length === 1;
+
+    icerik.innerHTML =
+      '<div class="sayfa-baslik"><div><h1>' + (tek ? 'Klasörü Taşı' : klasorlerim.length + ' Klasörü Taşı') + '</h1>' +
+      '<p>Yeni yeri girin. Boş bıraktığınız alanlar klasörün mevcut değeriyle aynı kalır. Önce önizleme gösterilir.</p></div></div>' +
+      '<div class="kart"><h2>Seçilen klasörler</h2><div class="tasi-liste">' +
+      klasorlerim.slice(0, 60).map(function (k) {
+        return '<span class="tasi-oge"><b>' + esc(k.tamNumara) + '</b> ' + esc(kisalt(Records.adGoster(k), 40)) + '</span>';
+      }).join('') + (klasorlerim.length > 60 ? '<span class="tasi-oge">… ve ' + (klasorlerim.length - 60) + ' klasör daha</span>' : '') +
+      '</div><button type="button" class="baglanti" id="secimiBirak" style="margin-top:8px">Seçimi temizle ve vazgeç</button></div>' +
+
+      '<div class="kart"><h2>Yeni yer</h2>' +
+      '<div class="tur-secici" role="radiogroup">' +
+      '<label><input type="radio" name="mTur" value="arsiv"' + (T.konumTuru === 'arsiv' ? ' checked' : '') + '><span><b>Arşivde</b><small>Oda · Dolap · Raf</small></span></label>' +
+      '<label><input type="radio" name="mTur" value="birim"' + (T.konumTuru === 'birim' ? ' checked' : '') + '><span><b>Arşiv dışında</b><small>Bulunduğu yer · ön ek</small></span></label></div>' +
+      '<div id="mArsiv" class="form-izgara-3' + (T.konumTuru === 'arsiv' ? '' : ' gizli') + '">' +
+      '<div class="alan"><label for="mOda">Oda</label><input class="girdi" id="mOda" inputmode="numeric" maxlength="6" placeholder="Boş = aynı kalır"></div>' +
+      '<div class="alan"><label for="mDolap">Dolap</label><input class="girdi" id="mDolap" inputmode="numeric" maxlength="6" placeholder="Boş = aynı kalır"></div>' +
+      '<div class="alan"><label for="mRaf">Raf</label><input class="girdi" id="mRaf" inputmode="numeric" maxlength="6" placeholder="Boş = aynı kalır"></div></div>' +
+      '<div id="mBirim" class="form-izgara-2' + (T.konumTuru === 'birim' ? '' : ' gizli') + '">' +
+      '<div class="alan"><label for="mKonum">Bulunduğu yer</label><input class="girdi" id="mKonum" list="mKonumListesi" maxlength="150" placeholder="Boş = aynı kalır"></div>' +
+      '<div class="alan"><label for="mOnEk">Ön ek</label><input class="girdi" id="mOnEk" maxlength="15" autocapitalize="off" placeholder="Boş = aynı kalır (ör. isg)"></div>' +
+      '<datalist id="mKonumListesi">' + Records.kullanilanlar('konumAdi').map(function (x) { return '<option value="' + esc(x) + '">'; }).join('') + '</datalist></div>' +
+      '<h3 style="margin-top:6px">Sıra numaraları</h3>' +
+      '<label class="onay-kutusu" style="display:flex;margin-bottom:6px"><input type="radio" name="mSira" value="koru"' + (T.siraModu !== 'yeni' ? ' checked' : '') + '> Mevcut sıra numaralarını koru</label>' +
+      '<label class="onay-kutusu" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><input type="radio" name="mSira" value="yeni"' + (T.siraModu === 'yeni' ? ' checked' : '') + '> Yeni sıra numarası ver, başlangıç:' +
+      '<input class="girdi" id="mBas" inputmode="numeric" maxlength="6" style="width:110px;min-height:36px" placeholder="ör. 61"></label>' +
+      '<p class="kucuk-metin">Yeni numara seçerseniz klasörler mevcut sıralarına göre başlangıç numarasından itibaren art arda numaralanır.</p>' +
+      '</div>' +
+      '<div id="tasiOnizleme"></div>' +
+      '<div class="kart" style="padding:0;box-shadow:none;border:0;background:none"><div class="form-alt" style="margin:0">' +
+      '<span class="kucuk-metin m-gizle">Taşınan klasörlerin eski numaraları kayıtta saklanır ve aramada bulunur.</span>' +
+      '<div class="dugme-grup"><button type="button" class="dugme" id="tasiVazgec">Vazgeç</button>' +
+      '<button type="button" class="dugme ana buyuk" id="tasiOnizle">Önizle</button></div></div></div>';
+
+    var alanlar = { mOda: 'odaNo', mDolap: 'dolapNo', mRaf: 'rafNo', mKonum: 'konumAdi', mOnEk: 'onEk', mBas: 'baslangic' };
+    Object.keys(alanlar).forEach(function (id) {
+      var el = $('#' + id);
+      el.value = T[alanlar[id]] || '';
+      el.addEventListener('input', function () {
+        if (el.getAttribute('inputmode') === 'numeric') el.value = el.value.replace(/\D/g, '');
+        T[alanlar[id]] = el.value;
+        if (id === 'mBas' && el.value) { T.siraModu = 'yeni'; $('input[name="mSira"][value="yeni"]').checked = true; }
+        $('#tasiOnizleme').innerHTML = '';
+      });
+    });
+    $$('input[name="mTur"]').forEach(function (rd) {
+      rd.addEventListener('change', function () {
+        T.konumTuru = rd.value;
+        $('#mArsiv').classList.toggle('gizli', rd.value !== 'arsiv');
+        $('#mBirim').classList.toggle('gizli', rd.value !== 'birim');
+        $('#tasiOnizleme').innerHTML = '';
+      });
+    });
+    $$('input[name="mSira"]').forEach(function (rd) {
+      rd.addEventListener('change', function () { T.siraModu = rd.value; $('#tasiOnizleme').innerHTML = ''; if (rd.value === 'yeni') $('#mBas').focus(); });
+    });
+    function bitir() {
+      secim = {};
+      tasimaDurum = { konumTuru: '', odaNo: '', dolapNo: '', rafNo: '', konumAdi: '', onEk: '', siraModu: 'koru', baslangic: '' };
+    }
+    $('#secimiBirak').addEventListener('click', function () { bitir(); geriDon(); });
+    $('#tasiVazgec').addEventListener('click', function () { bitir(); geriDon(); });
+
+    $('#tasiOnizle').addEventListener('click', function () {
+      var plan = Records.tasimaPlani(seciliIdler(), T);
+      var o = $('#tasiOnizleme');
+      if (plan.hatalar.length) {
+        o.innerHTML = '<div class="hata-kutusu"><b>Önizleme yapılamadı:</b><ul>' + plan.hatalar.map(function (h) { return '<li>' + esc(h) + '</li>'; }).join('') + '</ul></div>';
+        return;
+      }
+      var sy = plan.sayac;
+      var ROZET = { tasinacak: ['tamam', 'Taşınacak'], cakisma: ['hata', 'Çakışma'], ayni: ['', 'Değişmiyor'], eksik: ['uyari', 'Bilgi eksik'] };
+      o.innerHTML = '<div class="kart"><h2>Önizleme</h2><p>' +
+        '<span class="etiket-rozet tamam">' + sy.tasinacak + ' taşınacak</span> ' +
+        (sy.cakisma ? '<span class="etiket-rozet hata">' + sy.cakisma + ' çakışma (taşınmayacak)</span> ' : '') +
+        (sy.eksik ? '<span class="etiket-rozet uyari">' + sy.eksik + ' bilgi eksik</span> ' : '') +
+        (sy.ayni ? '<span class="etiket-rozet">' + sy.ayni + ' yeri değişmiyor</span>' : '') + '</p>' +
+        '<div class="tablo-kap kartli-kap" style="max-height:420px;overflow:auto"><table class="tablo kartli"><thead><tr><th>Eski numara</th><th></th><th>Yeni numara</th><th>Klasör</th><th>Durum</th></tr></thead><tbody>' +
+        plan.satirlar.map(function (x) {
+          var rz = ROZET[x.durum];
+          return '<tr><td class="ad-hucre"><b>' + esc(x.k.tamNumara) + '</b></td><td class="m-gizle">→</td>' +
+            '<td data-etiket="Yeni"><b>' + esc(x.yeni.tamNumara || '?') + '</b>' + (x.yeni.konumTuru === 'birim' && x.yeni.konumAdi ? ' <span class="kucuk-metin">(' + esc(x.yeni.konumAdi) + ')</span>' : '') + '</td>' +
+            '<td data-etiket="Klasör">' + esc(kisalt(Records.adGoster(x.k), 50)) + '</td>' +
+            '<td><span class="etiket-rozet ' + rz[0] + '">' + rz[1] + '</span>' + (x.mesaj ? '<div class="org-yol" style="color:var(--' + (x.durum === 'cakisma' ? 'hata' : 'metin-2') + ')">' + esc(x.mesaj) + '</div>' : '') + '</td></tr>';
+        }).join('') + '</tbody></table></div>' +
+        '<div class="form-alt" style="position:static;margin:14px 0 0;box-shadow:none;padding:12px 0 0"><span class="kucuk-metin">Çakışan ve bilgisi eksik klasörler taşınmaz.</span>' +
+        '<div class="dugme-grup"><button type="button" class="dugme ana buyuk" id="tasiUygula"' + (sy.tasinacak ? '' : ' disabled') + '>' + sy.tasinacak + ' klasörü taşı</button></div></div></div>';
+      o.scrollIntoView({ block: 'start' });
+      $('#tasiUygula').addEventListener('click', function () {
+        try {
+          var sonuc = Records.tasimaUygula(plan);
+          var ilk = plan.satirlar.filter(function (x) { return x.durum === 'tasinacak'; })[0];
+          bitir();
+          bildir(sonuc.tasinan + ' klasör taşındı' + (sonuc.atlanan ? ', ' + sonuc.atlanan + ' klasör çakışma nedeniyle taşınmadı' : '') + '.', 'basari', 5000);
+          var k = ilk ? Records.klasor(ilk.k.id) : null;
+          if (k) location.hash = rafAdresi(k, tek); else git('liste');
+        } catch (e) { bildir(e.message, 'hata'); }
+      });
+    });
+  };
+
+  // =================================================================
   // 4. Klasör listesi
   // =================================================================
   var listeDurum = { filtre: { daireId: '', subeId: '', kategoriId: '' }, siralama: { alan: 'numara', yon: 1 }, sayfa: 1 };
@@ -4115,7 +4618,7 @@ var Backup = (function () {
         '<span>Sayfa ' + s + ' / ' + toplamSayfa + '</span>' +
         '<button type="button" class="dugme kucuk" data-sayfa="' + (s + 1) + '"' + (s === toplamSayfa ? ' disabled' : '') + '>Sonraki ›</button></div>' : '';
     kap.innerHTML = '<div class="sonuc-bilgi"><span><b>' + sayiBicim(liste.length) + '</b> klasör</span></div>' +
-      (liste.length ? klasorTablosu(parca, { siralama: listeDurum.siralama, sil: true }) : '<div class="kart">' + bosDurum('Bu filtreye uygun klasör yok') + '</div>') +
+      (liste.length ? klasorTablosu(parca, { siralama: listeDurum.siralama, sil: true, secim: true }) : '<div class="kart">' + bosDurum('Bu filtreye uygun klasör yok') + '</div>') +
       sayfalama;
   }
 
@@ -4183,43 +4686,118 @@ var Backup = (function () {
       return parcalar.length ? '<div class="lejant">' + parcalar.join('') + '</div>' : '';
     }
 
-    /** Tam boy dolap: raflar yukarıdan aşağı, her rafta klasör sırtları sıra numarasına göre */
-    function dolapCiz(o, d, klasorler) {
-      var rafGrup = {};
-      klasorler.forEach(function (k) { (rafGrup[k.rafNo] = rafGrup[k.rafNo] || []).push(k); });
-      return '<div class="dolap"><div class="dolap-ust">Oda ' + o + ' · Dolap ' + d +
-        '<span>' + sayiBicim(klasorler.length) + ' klasör</span></div>' +
-        rafNumaralari(klasorler).map(function (r) {
-          var l = (rafGrup[r] || []).sort(function (a, b) { return a.klasorNo - b.klasorNo; });
-          return '<div class="raf-bolme' + (l.length ? '' : ' bos') + '">' +
-            '<a class="raf-etiket" href="#/fiziksel?oda=' + o + '&dolap=' + d + '&raf=' + r + '" title="Rafı aç"><b>Raf ' + r + '</b><small>' + l.length + '</small></a>' +
-            '<div class="raf-ic">' + (l.length ? l.map(sirt).join('') : '<span class="raf-bos">boş</span>') + '</div></div>';
-        }).join('') +
-        '<div class="dolap-ayak"></div></div>';
+    function aralik(a, b) { var l = []; for (var n = a; n <= b; n++) l.push(n); return l; }
+
+    /** Bir raf: klasör sırtları + kapasiteye göre boş yerler + doluluk */
+    function rafHtml(o, d, r, l, kap) {
+      l = (l || []).slice().sort(function (a, b) { return a.klasorNo - b.klasorNo; });
+      var bosYer = kap ? Math.max(0, Math.min(kap - l.length, 60)) : 0;
+      var fazla = kap && l.length > kap;
+      var bosluk = '';
+      for (var i = 0; i < bosYer; i++) bosluk += '<span class="bos-yer"></span>';
+      return '<div class="raf-bolme' + (l.length ? '' : ' bos') + '">' +
+        '<a class="raf-etiket" href="#/fiziksel?oda=' + o + '&dolap=' + d + '&raf=' + r + '" title="Rafı aç"><b>Raf ' + r + '</b>' +
+        '<small class="' + (fazla ? 'fazla' : (kap && l.length === kap ? 'tam' : '')) + '">' + l.length + (kap ? '/' + kap : '') + '</small></a>' +
+        '<div class="raf-ic">' + l.map(sirt).join('') + bosluk + (!l.length && !kap ? '<span class="raf-bos">boş</span>' : '') + '</div></div>';
     }
 
-    /** Küçük dolap (oda görünümü): raf doluluk oranları minik sırtlarla */
-    function miniDolap(o, d, klasorler) {
+    function yuzCiz(o, d, baslik, raflar, rafGrup, kap) {
+      var sayi = raflar.reduce(function (t, r) { return t + (rafGrup[r] ? rafGrup[r].length : 0); }, 0);
+      return '<div class="dolap yuz' + (kap || raflar.length > 10 ? ' yogun' : '') + '"><div class="dolap-ust">' + baslik +
+        '<span>Raf ' + raflar[0] + (raflar.length > 1 ? '–' + raflar[raflar.length - 1] : '') + ' · ' + sayi + (kap ? ' / ' + (kap * raflar.length) : '') + ' klasör</span></div>' +
+        raflar.map(function (r) { return rafHtml(o, d, r, rafGrup[r], kap); }).join('') + '<div class="dolap-ayak"></div></div>';
+    }
+
+    /** Tam boy dolap. Düzen tanımlıysa ön ve arka yüz ayrı çizilir; değilse kayıtlı raflar gösterilir. */
+    function dolapCiz(o, d, klasorler) {
+      var ay = Records.dolapAyari(o, d);
       var rafGrup = {};
       klasorler.forEach(function (k) { (rafGrup[k.rafNo] = rafGrup[k.rafNo] || []).push(k); });
-      var raflar = rafNumaralari(klasorler);
-      return '<a class="mini-dolap-kap" href="#/fiziksel?oda=' + o + '&dolap=' + d + '">' +
-        '<div class="dolap mini">' + raflar.map(function (r) {
+      var kap = ay.kapasite;
+      if (!ay.onRaf) {
+        var rl = rafNumaralari(klasorler);
+        return '<div class="dolap-yuzler tek">' + yuzCiz(o, d, 'Oda ' + o + ' · Dolap ' + d, rl, rafGrup, kap) + '</div>';
+      }
+      var son = ay.onRaf + (ay.arkaRaf || 0);
+      var disinda = Object.keys(rafGrup).map(Number).filter(function (r) { return r > son; }).sort(function (a, b) { return a - b; });
+      return '<div class="dolap-yuzler">' +
+        yuzCiz(o, d, 'Ön yüz', aralik(1, ay.onRaf), rafGrup, kap) +
+        (ay.arkaRaf ? yuzCiz(o, d, 'Arka yüz', aralik(ay.onRaf + 1, son), rafGrup, kap) : '') +
+        '</div>' +
+        (disinda.length ? '<div class="uyari-kutusu" style="margin-top:12px"><span>Raf ' + disinda.join(', ') + ' bu dolabın tanımlı raf sayısını (' + son +
+          ') aşıyor. Dolap düzenini kontrol edin.</span></div>' + '<div class="dolap-yuzler tek">' + yuzCiz(o, d, 'Tanımlı rafların dışında', disinda, rafGrup, kap) + '</div>' : '');
+    }
+
+    /** Küçük dolap (oda görünümü) */
+    function miniDolap(o, d, klasorler) {
+      var ay = Records.dolapAyari(o, d);
+      var rafGrup = {};
+      klasorler.forEach(function (k) { (rafGrup[k.rafNo] = rafGrup[k.rafNo] || []).push(k); });
+      function miniYuz(raflar) {
+        return '<div class="dolap mini' + (raflar.length > 10 ? ' yogun' : '') + '">' + raflar.map(function (r) {
           var l = (rafGrup[r] || []).sort(function (a, b) { return a.klasorNo - b.klasorNo; });
           return '<div class="raf-bolme"><div class="raf-ic">' + l.slice(0, 60).map(function (k) {
             return '<i style="background:' + renk(k) + ';height:' + boy(k) + '%"></i>';
           }).join('') + '</div></div>';
-        }).join('') + '<div class="dolap-ayak"></div></div>' +
-        '<div class="mini-ad">Dolap ' + d + '</div><div class="mini-alt">' + raflar.filter(function (r) { return rafGrup[r]; }).length + ' raf · ' +
-        sayiBicim(klasorler.length) + ' klasör</div></a>';
+        }).join('') + '<div class="dolap-ayak"></div></div>';
+      }
+      var govdeMini, kapasiteMetni = '';
+      if (ay.onRaf) {
+        govdeMini = '<div class="mini-yuzler">' + miniYuz(aralik(1, ay.onRaf)) + (ay.arkaRaf ? miniYuz(aralik(ay.onRaf + 1, ay.onRaf + ay.arkaRaf)) : '') + '</div>';
+        if (ay.kapasite) kapasiteMetni = ' / ' + sayiBicim(ay.kapasite * (ay.onRaf + (ay.arkaRaf || 0)));
+      } else {
+        govdeMini = miniYuz(rafNumaralari(klasorler));
+      }
+      var dolu = Object.keys(rafGrup).length;
+      return '<a class="mini-dolap-kap" href="#/fiziksel?oda=' + o + '&dolap=' + d + '">' + govdeMini +
+        '<div class="mini-ad">Dolap ' + d + '</div><div class="mini-alt">' + dolu + ' raf dolu · ' +
+        sayiBicim(klasorler.length) + kapasiteMetni + ' klasör</div></a>';
+    }
+
+    /** Dolap düzeni ayar penceresi (hiçbir alan zorunlu değil) */
+    function dolapAyarPenceresi(o, d) {
+      var ay = Records.dolapAyari(o, d), oz = ay.ozel || {}, gv = ay.varsayilan || {};
+      function alan(id, etiket, a) {
+        var deger = oz[a] !== null && oz[a] !== undefined ? oz[a] : '';
+        var ph = gv[a] ? 'Boş = genel ayar (' + gv[a] + ')' : 'Boş bırakılabilir';
+        return '<div class="alan"><label for="' + id + '">' + etiket + '</label><input class="girdi" id="' + id + '" inputmode="numeric" maxlength="4" value="' + deger + '" placeholder="' + ph + '"></div>';
+      }
+      modalAc({
+        baslik: 'Oda ' + o + ' · Dolap ' + d + ' düzeni',
+        govde: '<p class="kucuk-metin">Hepsi isteğe bağlıdır. Boş bıraktığınız alanlar için Ayarlar’daki genel değer kullanılır. ' +
+          'Arka yüz rafları ön yüzden devam ederek numaralanır (ör. ön 1–15, arka 16–30).</p>' +
+          alan('daOn', 'Ön yüz raf sayısı', 'onRaf') + alan('daArka', 'Arka yüz raf sayısı (tek yüzlüyse 0)', 'arkaRaf') +
+          alan('daKap', 'Raf başına sığan klasör (ortalama)', 'kapasite') +
+          '<div class="alan-hata gizli" id="daHata"></div>',
+        butonlar: [{ metin: 'Vazgeç', deger: 'hayir' }, { metin: 'Kaydet', deger: 'evet', sinif: 'ana' }],
+        dogrula: function (deger, kok) {
+          if (deger !== 'evet') return true;
+          try {
+            Records.dolapAyariKaydet(o, d, { onRaf: $('#daOn', kok).value, arkaRaf: $('#daArka', kok).value, kapasite: $('#daKap', kok).value });
+            return true;
+          } catch (e) {
+            var h = $('#daHata', kok); h.textContent = e.message; h.classList.remove('gizli');
+            return false;
+          }
+        }
+      }).then(function (x) { if (x === 'evet') { bildir('Dolap düzeni kaydedildi.', 'basari'); yenidenCiz(); } });
+    }
+
+    function dolapDuzenMetni(o, d) {
+      var ay = Records.dolapAyari(o, d);
+      var parca = [];
+      parca.push(ay.onRaf ? 'Ön yüz ' + ay.onRaf + ' raf' : 'Raf sayısı girilmemiş');
+      if (ay.onRaf) parca.push(ay.arkaRaf ? 'Arka yüz ' + ay.arkaRaf + ' raf' : 'Tek yüz');
+      parca.push(ay.kapasite ? 'Raf başına ' + ay.kapasite + ' klasör' : 'Raf kapasitesi girilmemiş');
+      return parca.join(' · ') + (ay.ozel ? '' : ' <span class="kucuk-metin">(genel ayar)</span>');
     }
 
     /** Sıkışık klasör listesi */
     function sikListe(klasorler) {
-      return '<div class="sik-liste">' + klasorler.map(function (k) {
+      return '<div class="sik-liste secim-alani">' + klasorler.map(function (k) {
         var x = Search.bilgi(k.id);
-        return '<div class="sik-satir' + (p.vurgu === k.id ? ' vurgulu' : '') + '" id="satir-' + esc(k.id) + '" data-islem="detay" data-id="' + esc(k.id) + '" role="button" tabindex="0">' +
-          '<i class="sik-renk" style="background:' + renk(k) + '"></i>' +
+        return '<div class="sik-satir' + (p.vurgu === k.id ? ' vurgulu' : '') + (secim[k.id] ? ' secili' : '') + '" id="satir-' + esc(k.id) + '" data-islem="detay" data-id="' + esc(k.id) + '" role="button" tabindex="0">' +
+          '<i class="sik-renk" style="background:' + renk(k) + '"></i>' + secimKutusu(k.id) +
           '<b class="sik-sira">' + k.klasorNo + '</b>' +
           '<button type="button" class="numara-rozet sik-no" data-islem="kopyala" data-no="' + esc(k.tamNumara) + '" title="Kopyala">' + esc(k.tamNumara) + '</button>' +
           '<span class="sik-ad">' + esc(Records.adGoster(k)) + '</span>' +
@@ -4281,19 +4859,33 @@ var Backup = (function () {
       } else {
         var gruplar = {};
         dolaptakiler.forEach(function (k) { (gruplar[k.rafNo] = gruplar[k.rafNo] || []).push(k); });
-        govde = '<div class="dolap-yerlesim"><div class="dolap-sutun">' + dolapCiz(oda, dolap, dolaptakiler) + lejant(dolaptakiler) +
+        var ayD = Records.dolapAyari(oda, dolap);
+        govde = '<div class="duzen-cubugu"><span>' + dolapDuzenMetni(oda, dolap) + '</span>' +
+          '<button type="button" class="dugme kucuk" id="dolapDuzenle">Dolap düzenini değiştir</button></div>' +
+          '<div class="dolap-yerlesim' + (ayD.onRaf ? ' genis' : '') + '"><div class="dolap-sutun">' + dolapCiz(oda, dolap, dolaptakiler) + lejant(dolaptakiler) +
           '<p class="kucuk-metin">Klasöre dokunun: detay açılır. Raf adına dokunun: raf açılır.</p></div>' +
           '<div class="liste-sutun"><h2>Klasör listesi</h2>' +
           Object.keys(gruplar).map(Number).sort(function (a, b) { return a - b; }).map(function (r) {
             var l = gruplar[r];
-            return '<div class="sik-grup"><a class="sik-grup-baslik" href="#/fiziksel?oda=' + oda + '&dolap=' + dolap + '&raf=' + r + '">Raf ' + r +
-              ' <span>' + l.length + ' klasör · sıra ' + l[0].klasorNo + (l.length > 1 ? '–' + l[l.length - 1].klasorNo : '') + '</span></a>' + sikListe(l) + '</div>';
+            return '<div class="sik-grup"><div class="sik-grup-ust"><a class="sik-grup-baslik" href="#/fiziksel?oda=' + oda + '&dolap=' + dolap + '&raf=' + r + '">Raf ' + r +
+              ' <span>' + l.length + ' klasör · sıra ' + l[0].klasorNo + (l.length > 1 ? '–' + l[l.length - 1].klasorNo : '') + '</span></a>' +
+              '<button type="button" class="dugme kucuk" data-raf-tasi="' + esc(l.map(function (k) { return k.id; }).join(',')) + '">Rafı taşı</button></div>' + sikListe(l) + '</div>';
           }).join('') + '</div></div>';
       }
     } else {
       var liste = Records.raftakiler(oda, dolap, raf);
-      govde = '<div class="kart-baslik"><h2 style="margin:0">Oda ' + oda + ' › Dolap ' + dolap + ' › Raf ' + raf + ' – ' + liste.length + ' klasör</h2>' +
-        '<a class="dugme" href="#/yeni?oda=' + oda + '&dolap=' + dolap + '&raf=' + raf + '">' + IKON.arti + 'Bu rafa klasör ekle</a></div>';
+      var ayR = Records.dolapAyari(oda, dolap), yuzR = Records.rafYuzu(oda, dolap, raf);
+      var rafBilgi = [];
+      if (yuzR) rafBilgi.push(yuzR.yuz === 'disinda' ? '<span style="color:var(--uyari)">Dolabın tanımlı raflarının dışında</span>' : yuzR.ad + ' · ' + yuzR.sira + '. raf');
+      if (ayR.kapasite) {
+        var bosY = ayR.kapasite - liste.length;
+        rafBilgi.push(bosY > 0 ? liste.length + '/' + ayR.kapasite + ' dolu · <b>' + bosY + ' boş yer</b>'
+          : (bosY === 0 ? '<b>Raf dolu</b> (' + liste.length + '/' + ayR.kapasite + ')' : '<b style="color:var(--hata)">Kapasite aşıldı</b> (' + liste.length + '/' + ayR.kapasite + ')'));
+      }
+      govde = (rafBilgi.length ? '<div class="duzen-cubugu"><span>' + rafBilgi.join(' · ') + '</span></div>' : '') +
+        '<div class="kart-baslik"><h2 style="margin:0">Oda ' + oda + ' › Dolap ' + dolap + ' › Raf ' + raf + ' – ' + liste.length + ' klasör</h2>' +
+        '<span class="dugme-grup">' + (liste.length ? '<button type="button" class="dugme" data-raf-tasi="' + esc(liste.map(function (k) { return k.id; }).join(',')) + '">Bu raftakileri taşı</button>' : '') +
+        '<a class="dugme" href="#/yeni?oda=' + oda + '&dolap=' + dolap + '&raf=' + raf + '">' + IKON.arti + 'Bu rafa klasör ekle</a></span></div>';
       if (!liste.length) {
         govde += '<div class="kart">' + bosDurum('Bu rafta kayıtlı klasör yok') + '</div>';
       } else {
@@ -4309,6 +4901,9 @@ var Backup = (function () {
           }
         } else {
           raflik = liste.map(sirt).join('');
+        }
+        if (ayR.kapasite && ayR.kapasite > liste.length) {
+          for (var bi = 0; bi < Math.min(ayR.kapasite - liste.length, 60); bi++) raflik += '<span class="bos-yer"></span>';
         }
         govde += '<div class="dolap tek-raf"><div class="raf-bolme"><div class="raf-ic">' + raflik + '</div></div><div class="dolap-ayak"></div></div>' +
           lejant(liste) +
@@ -4350,6 +4945,15 @@ var Backup = (function () {
       git(adres);
     });
 
+    $$('[data-raf-tasi]', icerik).forEach(function (b) {
+      b.addEventListener('click', function () {
+        secim = {};
+        b.getAttribute('data-raf-tasi').split(',').forEach(function (id) { if (id) secim[id] = true; });
+        git('tasi');
+      });
+    });
+    var dd = $('#dolapDuzenle');
+    if (dd) dd.addEventListener('click', function () { dolapAyarPenceresi(oda, dolap); });
     if (p.vurgu) {
       var satir = document.getElementById('satir-' + p.vurgu);
       if (satir) setTimeout(function () { satir.scrollIntoView({ block: 'center' }); }, 30);
@@ -4360,6 +4964,84 @@ var Backup = (function () {
     $$('.sik-satir', icerik).forEach(function (el) {
       el.addEventListener('keydown', function (e) { if (e.key === 'Enter') detayGoster(el.getAttribute('data-id')); });
     });
+  };
+
+  // =================================================================
+  // 5b. Nerede kaldım: şubenin her kategorisinde verilen son numara
+  // =================================================================
+  GORUNUMLER.kaldim = function (p) {
+    var v = Storage.veri();
+    var subeId = p.sube !== undefined ? p.sube : (v.ayarlar.kaldimSubeId || '');
+    if (subeId && !Records.sube(subeId)) subeId = '';
+    var tumSubeler = Records.subeler('').map(function (s) {
+      var d = Records.daire(s.daireId);
+      return { id: s.id, ad: s.ad + (d ? ' — ' + d.ad : '') };
+    }).sort(function (a, b) { return a.ad.localeCompare(b.ad, 'tr'); });
+
+    icerik.innerHTML =
+      '<div class="sayfa-baslik"><div><h1>Nerede Kaldım?</h1><p>Bir şube seçin; her kategoride verilen en son numarayı ve yerini görün.</p></div></div>' +
+      '<div class="kart" style="padding:14px 16px"><div class="alan" style="margin:0"><label for="kSube">Şube müdürlüğü</label>' +
+      '<select class="girdi" id="kSube">' + secenekler(tumSubeler, subeId, 'Şube seçin…') + '</select></div>' +
+      (!subeId && tumSubeler.length ? '<div class="sube-cipleri">' + tumSubeler.map(function (s) {
+        return '<a class="dugme kucuk" href="#/kaldim?sube=' + encodeURIComponent(s.id) + '">' + esc(s.ad.split(' — ')[0]) + '</a>';
+      }).join('') + '</div>' : '') +
+      '</div><div id="kaldimSonuc"></div>';
+
+    var sel = $('#kSube');
+    comboBagla(sel);
+    sel.addEventListener('change', function () { git('kaldim?sube=' + encodeURIComponent(sel.value)); });
+
+    var kap = $('#kaldimSonuc');
+    if (!tumSubeler.length) {
+      kap.innerHTML = '<div class="kart">' + bosDurum('Henüz şube müdürlüğü yok', 'Önce şube ve kategori ekleyin.', '<a class="dugme" href="#/subeler">Şube Müdürlükleri</a>') + '</div>';
+      return;
+    }
+    if (!subeId) return;
+    try { if (v.ayarlar.kaldimSubeId !== subeId) Storage.guncelle(function (x) { x.ayarlar.kaldimSubeId = subeId; }); } catch (e) { /* tercih kaydedilemese de sorun değil */ }
+
+    var sonuc = Records.sonNumaralar(subeId);
+    if (!sonuc.length) {
+      kap.innerHTML = '<div class="kart">' + bosDurum('Bu şubede kategori yok', '', '<a class="dugme" href="#/kategoriler">Kategori ekle</a>') + '</div>';
+      return;
+    }
+    kap.innerHTML = '<div class="kaldim-izgara">' + sonuc.map(function (x) {
+      var c = x.kategori, k = x.enBuyuk, h = '';
+      h += '<div class="kart kaldim-kart"><div class="kart-baslik"><h2 style="margin:0">' + esc(c.ad) + '</h2><span class="kucuk-metin">' + x.toplam + ' klasör</span></div>';
+      if (k) {
+        h += '<div class="kaldim-ana"><span class="kucuk-metin">Arşivde verilen en son numara</span>' +
+          '<button type="button" class="numara-rozet buyuk" data-islem="kopyala" data-no="' + esc(k.tamNumara) + '">' + esc(k.tamNumara) + '</button>' +
+          '<div>' + esc(konumMetni(k)) + (x.raf && x.raf.yuz && x.raf.yuz.yuz !== 'disinda' ? ' <span class="kucuk-metin">(' + x.raf.yuz.ad + ', ' + x.raf.yuz.sira + '. raf)</span>' : '') + '</div></div>';
+        if (x.raf) {
+          var rf = x.raf;
+          if (rf.kapasite) {
+            var bos = rf.kapasite - rf.dolu;
+            h += '<div class="kaldim-doluluk ' + (bos > 0 ? 'tamam' : 'uyari') + '">' +
+              (bos > 0 ? 'Bu rafta ' + rf.dolu + '/' + rf.kapasite + ' klasör var, <b>' + bos + ' boş yer</b> kaldı.'
+                : 'Raf dolu (' + rf.dolu + '/' + rf.kapasite + '). ' +
+                  (rf.toplamRaf && k.rafNo < rf.toplamRaf ? 'Bu dolapta bir sonraki raf: <b>Raf ' + (k.rafNo + 1) + '</b>.' : 'Dolabın son rafı.')) + '</div>';
+          } else {
+            h += '<div class="kucuk-metin">Bu rafta ' + rf.dolu + ' klasör var. (Raf kapasitesi girilmemiş)</div>';
+          }
+        }
+      } else if (!x.disari.length) {
+        h += '<p class="kucuk-metin">Bu kategoride henüz klasör yok.</p>';
+      }
+      if (x.disari.length) {
+        h += '<div class="kaldim-dis"><span class="kucuk-metin">Arşiv dışında verilen son numaralar</span>' + x.disari.map(function (b) {
+          return '<div><button type="button" class="numara-rozet" data-islem="kopyala" data-no="' + esc(b.tamNumara) + '">' + esc(b.tamNumara) + '</button> ' +
+            '<span class="kucuk-metin">' + esc(b.konumAdi) + '</span></div>';
+        }).join('') + '</div>';
+      }
+      if (x.sonEklenen && (!k || x.sonEklenen.id !== k.id)) {
+        h += '<div class="kucuk-metin" style="margin-top:8px">En son kaydedilen: <b>' + esc(x.sonEklenen.tamNumara) + '</b> (' + esc(tarihSaatGoster(x.sonEklenen.kayitTarihi)) + ')</div>';
+      }
+      h += '<div class="dugme-grup" style="margin-top:12px">' +
+        '<a class="dugme ana" href="#/yeni?kat=' + encodeURIComponent(c.id) +
+        (k ? '&oda=' + k.odaNo + '&dolap=' + k.dolapNo + '&raf=' + k.rafNo : '') + '">' + IKON.arti + 'Devamını kaydet</a>' +
+        (k ? '<a class="dugme" href="' + rafAdresi(k, true) + '">Rafta göster</a>' : '') + '</div></div>';
+      return h;
+    }).join('') + '</div>' +
+    '<p class="kucuk-metin">"En son numara", kategorideki en büyük sıra numarasıdır. Uygulama yeni numara vermez; devam numarasını siz girersiniz.</p>';
   };
 
   // =================================================================
@@ -4802,6 +5484,15 @@ var Backup = (function () {
       '<p class="kucuk-metin">Bu uygulama: <b>' + boyutBicim(k.uygulama) + '</b> · Toplam kullanım: ' + boyutBicim(k.toplam) + ' / yaklaşık ' + boyutBicim(k.sinir) + ' (%' + oran + ')</p>' +
       (oran >= 80 ? '<div class="hata-kutusu">Depolama alanı dolmak üzere. Lütfen hemen JSON yedeği alın.</div>' : '') +
       '</div>' +
+      '<div class="kart"><h2>Dolap düzeni (genel)</h2>' +
+      '<p class="kucuk-metin">Fiziksel arşiv ekranındaki dolap çizimi için kullanılır. Hepsi isteğe bağlıdır; boş bırakırsanız dolap yalnızca kayıtlı raflarla çizilir. ' +
+      'Farklı olan dolaplar için Fiziksel Arşiv’de dolabı açıp “Dolap düzenini değiştir”e dokunun.</p>' +
+      '<div class="form-izgara-3">' +
+      '<div class="alan"><label for="gvOn">Ön yüz raf sayısı</label><input class="girdi" id="gvOn" inputmode="numeric" maxlength="4" placeholder="Boş bırakılabilir"></div>' +
+      '<div class="alan"><label for="gvArka">Arka yüz raf sayısı</label><input class="girdi" id="gvArka" inputmode="numeric" maxlength="4" placeholder="Boş bırakılabilir"></div>' +
+      '<div class="alan"><label for="gvKap">Raf başına klasör</label><input class="girdi" id="gvKap" inputmode="numeric" maxlength="4" placeholder="Boş bırakılabilir"></div>' +
+      '</div><div class="alan-hata gizli" id="gvHata"></div>' +
+      '<button type="button" class="dugme ana" id="gvKaydet">Kaydet</button></div>' +
       '<div class="kart tehlike-bolge"><h2>Tehlikeli işlemler</h2>' +
       '<div class="ayar-satir"><div><b>Bütün verileri sil</b><p>Bütün daire, şube, kategori ve klasör kayıtları silinir. İşlemden önce otomatik JSON yedeği indirilir.</p></div>' +
       '<button type="button" class="dugme tehlike" id="hepsiniSil">Bütün verileri sil</button></div></div>' +
@@ -4812,6 +5503,18 @@ var Backup = (function () {
     }
     $('#ayHizli').addEventListener('change', function (e) { ayarKaydet(function (v) { v.ayarlar.hizliKayit = e.target.checked; }); });
     $('#ayKonum').addEventListener('change', function (e) { ayarKaydet(function (v) { v.ayarlar.konumKoru = e.target.checked; }); });
+    var gvd = a.dolapVarsayilan || {};
+    $('#gvOn').value = gvd.onRaf === null || gvd.onRaf === undefined ? '' : gvd.onRaf;
+    $('#gvArka').value = gvd.arkaRaf === null || gvd.arkaRaf === undefined ? '' : gvd.arkaRaf;
+    $('#gvKap').value = gvd.kapasite === null || gvd.kapasite === undefined ? '' : gvd.kapasite;
+    $('#gvKaydet').addEventListener('click', function () {
+      var h = $('#gvHata');
+      h.classList.add('gizli');
+      try {
+        Records.dolapVarsayilanKaydet({ onRaf: $('#gvOn').value, arkaRaf: $('#gvArka').value, kapasite: $('#gvKap').value });
+        bildir('Genel dolap düzeni kaydedildi.', 'basari');
+      } catch (e) { h.textContent = e.message; h.classList.remove('gizli'); }
+    });
     $('#hepsiniSil').addEventListener('click', function () {
       var st = Records.istatistik();
       onay('Bütün verileri sil',
