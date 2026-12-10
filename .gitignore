@@ -1,0 +1,5 @@
+# Uygulama yedekleri ve dışa aktarılan listeler depoya yüklenmesin (kişisel/kurumsal veri içerir)
+*-yedek_*.json
+arsiv-yedek*.json
+*yedek*.json
+*.csv
